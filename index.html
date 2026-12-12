@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de estudio – LogiTrack S.A.</title>
+<style>
+  :root {
+    --oscuro: #14213D; --claro: #F6F4EE; --tarjeta: #FFFDF8; --acento: #E8833A;
+    --acento-texto: #B5561A; --texto: #1B2A4A; --suave: #46546E; --linea: #D9D4C7; --ok: #2F7D4F;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--claro); color: var(--texto); font-family: "Segoe UI", Arial, sans-serif; font-size: 17px; line-height: 1.6; }
+  header { background: var(--oscuro); color: var(--claro); padding: 40px 24px 28px; }
+  header .in, main { max-width: 980px; margin: 0 auto; }
+  header h1 { margin: 0 0 6px; font-size: 34px; }
+  header p { margin: 0; color: #C9D3E6; }
+  nav { position: sticky; top: 0; z-index: 5; background: var(--oscuro); border-top: 1px solid #2E4170; }
+  nav .in { max-width: 980px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 24px; }
+  nav a { color: var(--claro); text-decoration: none; padding: 6px 14px; border-radius: 999px; font-weight: 600; font-size: 15px; }
+  nav a:hover { background: #22345C; }
+  main { padding: 24px; }
+  h2 { font-size: 28px; margin: 48px 0 8px; color: var(--oscuro); border-bottom: 3px solid var(--acento); padding-bottom: 6px; }
+  h3 { font-size: 21px; margin: 28px 0 8px; color: var(--oscuro); }
+  .eyebrow { font-family: Consolas, monospace; font-size: 13px; letter-spacing: 2px; color: var(--acento-texto); font-weight: 700; text-transform: uppercase; }
+  .caja { background: var(--tarjeta); border: 1px solid var(--linea); border-left: 6px solid var(--acento); border-radius: 10px; padding: 16px 20px; margin: 14px 0; }
+  .caja.tip { border-left-color: var(--ok); }
+  code { font-family: Consolas, "Courier New", monospace; background: #ECE8DD; padding: 1px 5px; border-radius: 4px; font-size: 15px; }
+  pre { background: var(--oscuro); color: #E9EEF7; padding: 16px 18px; border-radius: 10px; overflow-x: auto; font-size: 14.5px; line-height: 1.5; }
+  pre code { background: none; padding: 0; color: inherit; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; background: var(--tarjeta); font-size: 16px; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+  th { background: var(--oscuro); color: var(--claro); }
+  ol.pasos li, ul li { margin: 4px 0; }
+  details { background: var(--tarjeta); border: 1px solid var(--linea); border-radius: 10px; margin: 10px 0; }
+  details > summary { cursor: pointer; padding: 12px 16px; font-weight: 600; list-style: none; }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary::before { content: "▸ "; color: var(--acento); }
+  details[open] > summary::before { content: "▾ "; }
+  details .resp { padding: 0 16px 14px 34px; color: var(--suave); }
+  .ejercicio { background: var(--tarjeta); border: 1px solid var(--linea); border-radius: 12px; padding: 18px 22px; margin: 18px 0; }
+  .ejercicio h3 { margin-top: 0; }
+  .nivel { display: inline-block; font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: #22345C; color: var(--claro); margin-left: 6px; vertical-align: middle; }
+  .barra { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0 4px; }
+  button { font: inherit; font-size: 15px; font-weight: 600; padding: 8px 16px; border-radius: 8px; border: 2px solid var(--oscuro); background: var(--tarjeta); color: var(--oscuro); cursor: pointer; }
+  button.prim { background: var(--oscuro); color: var(--claro); }
+  select { font: inherit; font-size: 15px; padding: 7px 10px; border-radius: 8px; border: 2px solid var(--oscuro); background: var(--tarjeta); }
+  .progreso { font-weight: 700; color: var(--ok); }
+  .pregunta { display: flex; gap: 10px; align-items: flex-start; }
+  .pregunta details { flex: 1; margin: 6px 0; }
+  .pregunta input { margin-top: 18px; width: 20px; height: 20px; accent-color: var(--ok); flex-shrink: 0; }
+  .num { color: var(--acento-texto); font-family: Consolas, monospace; margin-right: 6px; }
+  .cat { margin-top: 30px; font-size: 19px; color: var(--oscuro); }
+  .sabida summary { color: var(--ok); }
+  footer { text-align: center; color: var(--suave); padding: 40px 24px; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<header><div class="in">
+  <p class="eyebrow" style="color:#F2A65A">Para estudiar la exposición</p>
+  <h1>Guía de estudio – LogiTrack S.A.</h1>
+  <p>Primero las explicaciones, luego los ejercicios y al final 100 preguntas con respuesta.</p>
+</div></header>
+
+<nav><div class="in">
+  <a href="#explicaciones">1. Explicaciones</a>
+  <a href="#ejercicios">2. Ejercicios</a>
+  <a href="#preguntas">3. 100 preguntas</a>
+</div></nav>
+
+<main>
+
+<div class="caja tip">
+  <b>Cómo usar esta guía:</b> lee una sección de explicaciones con el código abierto al lado. Luego haz los ejercicios sin mirar la solución. Al final responde las preguntas en voz alta, como si el profesor te las hiciera, y abre la respuesta solo para comprobar. Marca las que ya sabes; la página recuerda tu avance.
+</div>
+
+<!-- ===================================================== -->
+<h2 id="explicaciones">1. Explicaciones</h2>
+
+<h3>1.1 El proyecto en un minuto</h3>
+<p>LogiTrack es una empresa con varias bodegas que llevaba el inventario a mano y no sabía quién cambiaba cada dato. El proyecto es una <b>API REST en Spring Boot</b> que:</p>
+<ul>
+  <li>gestiona <b>bodegas</b> y <b>productos</b>;</li>
+  <li>registra <b>entradas, salidas y transferencias</b>, validando stock y capacidad;</li>
+  <li>guarda una <b>auditoría automática</b> de cada cambio: quién, cuándo, antes y después;</li>
+  <li>protege todo con <b>JWT</b> y dos roles, <b>ADMIN</b> y <b>EMPLEADO</b>;</li>
+  <li>tiene <b>reportes</b>, documentación en <b>Swagger</b> y un <b>frontend</b> en HTML, CSS y JavaScript.</li>
+</ul>
+<p>Está desplegado: backend y MySQL en <b>Railway</b>, frontend en <b>GitHub Pages</b>.</p>
+
+<h3>1.2 De dónde salió: el proyecto de clase</h3>
+<p>En clase hicimos <code>springboot-k4</code> (productos, ventas y detalle de venta). De ahí tomé la estructura por capas, los nombres de los métodos (<code>guardar</code>, <code>listar</code>, <code>buscarId</code>, <code>actualizar</code>, <code>eliminar</code>), los DTO como <code>record</code>, los mappers escritos a mano, el <code>GlobalExceptionHandler</code>, la configuración de Swagger y el login con JWT. Lo nuevo de LogiTrack es el dominio de bodegas, el inventario por bodega, la auditoría, los usuarios guardados en la base de datos con roles, los reportes y el despliegue.</p>
+
+<h3>1.3 El recorrido de una petición (lo más importante)</h3>
+<p>Ejemplo: registrar una ENTRADA con <code>POST /movimientos</code>.</p>
+<pre><code>Frontend o Swagger
+   │  POST /movimientos   +   Authorization: Bearer &lt;token&gt;
+   ▼
+JwtFilter              → lee el token, revisa firma y fecha, deja al usuario autenticado
+   ▼
+SecurityConfig         → ¿la ruta pide token o rol ADMIN? Si cumple, pasa
+   ▼
+MovimientoController   → recibe el JSON; @Valid revisa el DTO
+   ▼
+MovimientoServiceImpl  → reglas de negocio (stock, capacidad, bodegas)
+   ▼
+Repositories (JPA)     → leen y guardan en MySQL
+   ▼
+AuditoriaListener      → escribe solo en la tabla auditoria
+   ▼
+Mapper → ResponseDto → JSON con 201 Created</code></pre>
+<p>Si algo falla en cualquier punto se lanza una excepción, y <code>GlobalExceptionHandler</code> la convierte en un JSON de error con su código.</p>
+
+<h3>1.4 Las carpetas</h3>
+<table>
+  <tr><th>Carpeta</th><th>Qué hace</th><th>Ejemplo</th></tr>
+  <tr><td><code>model/</code></td><td>Entidades JPA, es decir, las tablas; y los enums</td><td><code>Bodega</code>, <code>Rol</code></td></tr>
+  <tr><td><code>repository/</code></td><td>Acceso a la base de datos con Spring Data JPA</td><td><code>BodegaRepository</code></td></tr>
+  <tr><td><code>dto/request</code>, <code>dto/response</code></td><td>Lo que entra y sale en JSON (records)</td><td><code>MovimientoRequestDto</code></td></tr>
+  <tr><td><code>mapper/</code></td><td>Convierte entre DTO y entidad, a mano</td><td><code>MovimientoMapper</code></td></tr>
+  <tr><td><code>service/</code> + <code>impl/</code></td><td>Reglas de negocio</td><td><code>MovimientoServiceImpl</code></td></tr>
+  <tr><td><code>controller/</code></td><td>Endpoints REST</td><td><code>MovimientoController</code></td></tr>
+  <tr><td><code>exception/</code></td><td>Errores con formato JSON</td><td><code>GlobalExceptionHandler</code></td></tr>
+  <tr><td><code>security/</code></td><td>JWT, filtro y permisos</td><td><code>JwtService</code>, <code>SecurityConfig</code></td></tr>
+  <tr><td><code>audit/</code></td><td>Auditoría automática</td><td><code>AuditoriaListener</code></td></tr>
+  <tr><td><code>config/</code></td><td>Configuración de Swagger</td><td><code>OpenApiConfig</code></td></tr>
+</table>
+<div class="caja">Regla para recordar: <b>el controller no tiene reglas de negocio y el service no sabe nada de HTTP.</b> Cada capa tiene un solo trabajo.</div>
+
+<h3>1.5 El modelo de datos</h3>
+<ul>
+  <li><b>Bodega</b>: nombre, ubicación, capacidad y encargado.</li>
+  <li><b>Producto</b>: nombre, categoría, precio y <code>stock</code>, que es el total sumando todas las bodegas.</li>
+  <li><b>Inventario</b>: cuánto hay de un producto en una bodega. Es la tabla que une bodega y producto, con una <code>cantidad</code>.</li>
+  <li><b>Movimiento</b> + <b>DetalleMovimiento</b>: un movimiento (ENTRADA, SALIDA o TRANSFERENCIA) puede llevar varios productos, cada uno con su cantidad.</li>
+  <li><b>Usuario</b>: username, contraseña cifrada con BCrypt y rol.</li>
+  <li><b>Auditoria</b>: tipo de operación, entidad, usuario, fecha, y los valores de antes y después en JSON.</li>
+</ul>
+
+<h3>1.6 Movimientos: <code>MovimientoServiceImpl.guardar()</code></h3>
+<ol class="pasos">
+  <li>Valida las bodegas según el tipo. ENTRADA: solo destino. SALIDA: solo origen. TRANSFERENCIA: las dos, y deben ser distintas.</li>
+  <li>El responsable <b>sale del token</b> (<code>SecurityUtils</code>), no del JSON, así nadie se hace pasar por otro.</li>
+  <li><b>Bloquea</b> las bodegas y el inventario con <code>@Lock(PESSIMISTIC_WRITE)</code> para que dos movimientos al mismo tiempo no dejen mal el stock.</li>
+  <li>Revisa que lo que entra <b>quepa</b> en la bodega destino (capacidad).</li>
+  <li>Por cada producto resta del origen (si no alcanza: «Stock insuficiente», 400) y suma al destino.</li>
+  <li>Todo el método es <code>@Transactional</code>: si algo falla, <b>no se guarda nada</b> (rollback).</li>
+</ol>
+<div class="caja">Los movimientos no se editan ni se borran. Para corregir uno se registra el movimiento contrario, como en contabilidad.</div>
+
+<h3>1.7 Auditoría</h3>
+<ul>
+  <li>Las entidades heredan de <code>EntidadAuditable</code>, que tiene <code>@EntityListeners(AuditoriaListener.class)</code>.</li>
+  <li>JPA llama solo al listener: <code>@PostLoad</code> guarda cómo estaba el registro, <code>@PostPersist</code> registra un INSERT, <code>@PostUpdate</code> un UPDATE con antes y después, y <code>@PostRemove</code> un DELETE.</li>
+  <li>Se guarda con <code>JdbcTemplate</code> y no con un repository, porque mientras Hibernate está guardando una entidad no se puede guardar otra con JPA en el mismo momento.</li>
+  <li>El usuario sale del token.</li>
+</ul>
+
+<h3>1.8 Seguridad</h3>
+<ul>
+  <li><b>Login</b> (<code>AuthServiceImpl</code>): el <code>AuthenticationManager</code> carga al usuario y compara la contraseña con <b>BCrypt</b>. En la base de datos nunca está en texto plano.</li>
+  <li><b>JwtService</b>: crea el token con el username y el rol, lo firma con <code>JWT_SECRET</code> y dura 30 minutos (<code>jwt.expiration-ms=1800000</code>).</li>
+  <li><b>JwtFilter</b>: en cada petición lee <code>Authorization: Bearer ...</code>, valida firma y fecha, y deja al usuario autenticado.</li>
+  <li><b>SecurityConfig</b>: login, registro y Swagger son libres; <code>/auditorias/**</code> y <code>/reportes/**</code> son solo ADMIN; el resto pide token. Además, crear, editar y borrar bodegas y productos lleva <code>@PreAuthorize("hasRole('ADMIN')")</code>.</li>
+  <li><b>STATELESS</b>: no hay sesión en el servidor; todo va en el token. CSRF está desactivado porque no se usan cookies.</li>
+  <li><b>Registro</b>: quien se registra siempre queda como EMPLEADO.</li>
+  <li><b>401</b> = no te identificaste (sin token o token malo). <b>403</b> = te identificaste, pero tu rol no tiene permiso.</li>
+</ul>
+
+<h3>1.9 Errores</h3>
+<table>
+  <tr><th>Código</th><th>Cuándo</th><th>Excepción</th></tr>
+  <tr><td>400</td><td>Campos inválidos, JSON mal escrito, reglas de negocio (stock, capacidad, nombre repetido)</td><td><code>MethodArgumentNotValidException</code>, <code>BusinessException</code></td></tr>
+  <tr><td>401</td><td>Sin token, token vencido o login incorrecto</td><td><code>UnauthorizedException</code>, <code>AuthenticationException</code></td></tr>
+  <tr><td>403</td><td>El rol no tiene permiso</td><td><code>AccessDeniedException</code></td></tr>
+  <tr><td>404</td><td>El recurso o la ruta no existe</td><td><code>ResourceNotFoundException</code></td></tr>
+  <tr><td>405</td><td>Método HTTP no permitido en esa ruta</td><td><code>HttpRequestMethodNotSupportedException</code></td></tr>
+  <tr><td>409</td><td>Conflicto de integridad en la base de datos</td><td><code>DataIntegrityViolationException</code></td></tr>
+</table>
+<p>Siempre con el mismo formato: <code>timestamp</code>, <code>status</code>, <code>message</code> y <code>errorCode</code>.</p>
+
+<h3>1.10 Frontend, CORS y despliegue</h3>
+<ul>
+  <li><b>Frontend</b>: <code>index.html</code> (login) y <code>panel.html</code>. <code>config.js</code> tiene la URL del backend; <code>api.js</code> guarda el token en <code>localStorage</code> (<code>lt_token</code>) y lo envía en cada <code>fetch</code>. Si el backend responde 401, se cierra la sesión. El menú cambia según el rol.</li>
+  <li><b>CORS</b>: el frontend vive en <code>github.io</code> y la API en <code>railway.app</code>, que son dominios distintos. <code>SecurityConfig</code> dice qué orígenes se permiten.</li>
+  <li><b>Railway</b>: un servicio MySQL y otro con el backend, conectado al repositorio de GitHub con la carpeta raíz <code>backend</code>. Las credenciales van en variables de entorno (<code>DB_HOST</code>, <code>DB_PASSWORD</code>, <code>JWT_SECRET</code>...). Cada <code>git push</code> vuelve a desplegar.</li>
+  <li><b>Tomcat</b>: el temario usa Apache Tomcat. Spring Boot ya trae Tomcat embebido dentro del <code>.jar</code>, y Railway lo ejecuta; no hay que instalar Tomcat aparte.</li>
+  <li><b>GitHub Pages</b>: un workflow de GitHub Actions publica la carpeta <code>frontend</code>.</li>
+</ul>
+
+<!-- ===================================================== -->
+<h2 id="ejercicios">2. Ejercicios</h2>
+<p>Hazlos en una copia o en una rama, para no dañar lo que ya funciona. Intenta resolverlos solo y abre la solución para comparar.</p>
+
+<div class="ejercicio">
+  <h3>Ejercicio 1: seguir una petición <span class="nivel">Fácil</span></h3>
+  <p>Sin ejecutar nada, abre los archivos y escribe en un papel por qué clases y métodos pasa <code>GET /bodegas/1</code>, desde que llega hasta que responde.</p>
+  <details><summary>Ver solución</summary><div class="resp">
+    <code>JwtFilter</code> valida el token → <code>SecurityConfig</code> permite la ruta a cualquier usuario autenticado → <code>BodegaController.buscarId(1)</code> → <code>BodegaServiceImpl.buscarId(1)</code> → <code>BodegaRepository.findById(1)</code>. Si no existe, se lanza <code>ResourceNotFoundException</code> (404). Si existe, <code>BodegaMapper</code> la convierte a <code>BodegaResponseDto</code> y responde 200.
+  </div></details>
+</div>
+
+<div class="ejercicio">
+  <h3>Ejercicio 2: provocar los errores <span class="nivel">Fácil</span></h3>
+  <p>En Swagger, consigue a propósito un 400, un 401, un 403 y un 404. Anota qué hiciste y qué <code>errorCode</code> salió.</p>
+  <details><summary>Ver solución</summary><div class="resp">
+    <ul>
+      <li><b>400</b>: <code>POST /bodegas</code> con el nombre vacío (<code>VALIDATION_FAILED</code>), o una SALIDA con más unidades de las que hay (<code>BUSINESS_RULE_VIOLATION</code>).</li>
+      <li><b>401</b>: <code>GET /bodegas</code> sin pulsar Authorize.</li>
+      <li><b>403</b>: entrar como empleado y llamar a <code>GET /auditorias</code>.</li>
+      <li><b>404</b>: <code>GET /productos/9999</code> (<code>RESOURCE_NOT_FOUND</code>).</li>
+    </ul>
+  </div></details>
+</div>
+
+<div class="ejercicio">
+  <h3>Ejercicio 3: validar el precio <span class="nivel">Fácil</span></h3>
+  <p>Haz que el precio de un producto deba ser mayor que 0. Prueba con <code>-5</code> y comprueba que responde 400.</p>
+  <details><summary>Ver solución</summary><div class="resp">
+    En <code>ProductoRequestDto</code>, sobre el campo del precio:
+<pre><code>@NotNull(message = "El precio es obligatorio")
+@Positive(message = "El precio debe ser mayor a 0")
+BigDecimal precio</code></pre>
+    No hace falta tocar nada más: el controller ya tiene <code>@Valid</code> y <code>GlobalExceptionHandler</code> ya devuelve el 400 con la lista de campos.
+  </div></details>
+</div>
+
+<div class="ejercicio">
+  <h3>Ejercicio 4: duración del token <span class="nivel">Fácil</span></h3>
+  <p>Cambia la duración del token a 60 minutos. ¿En qué unidad está el valor?</p>
+  <details><summary>Ver solución</summary><div class="resp">
+    En <code>application.properties</code>: <code>jwt.expiration-ms=${JWT_EXPIRATION_MS:3600000}</code>. Está en milisegundos: 60 × 60 × 1000 = 3 600 000. En Railway también se puede cambiar con la variable <code>JWT_EXPIRATION_MS</code> sin tocar el código.
+  </div></details>
+</div>
+
+<div class="ejercicio">
+  <h3>Ejercicio 5: endpoint por categoría <span class="nivel">Medio</span></h3>
+  <p>Crea <code>GET /productos/categoria/{categoria}</code> que devuelva los productos de esa categoría. Pasa por las tres capas.</p>
+  <details><summary>Ver solución</summary><div class="resp">
+<pre><code>// ProductoRepository
+List&lt;Producto&gt; findByCategoriaIgnoreCase(String categoria);
+
+// ProductoService
+List&lt;ProductoResponseDto&gt; listarPorCategoria(String categoria);
+
+// ProductoServiceImpl
+@Override
+public List&lt;ProductoResponseDto&gt; listarPorCategoria(String categoria) {
+    return productoRepository.findByCategoriaIgnoreCase(categoria)
+            .stream().map(productoMapper::entityToDto).toList();
+}
+
+// ProductoController
+@GetMapping("/categoria/{categoria}")
+public ResponseEntity&lt;List&lt;ProductoResponseDto&gt;&gt; porCategoria(@PathVariable String categoria) {
+    return ResponseEntity.ok(productoService.listarPorCategoria(categoria));
+}</code></pre>
+    Spring Data arma el SQL solo, leyendo el nombre del método. <code>productoMapper</code> es el bean que ya está inyectado en el service.
+  </div></details>
+</div>
+
+<div class="ejercicio">
+  <h3>Ejercicio 6: teléfono de la bodega <span class="nivel">Medio</span></h3>
+  <p>Añade el campo <code>telefono</code> a la bodega. ¿Qué archivos tienes que tocar?</p>
+  <details><summary>Ver solución</summary><div class="resp">
+    <ol>
+      <li><code>model/Bodega</code>: <code>private String telefono;</code></li>
+      <li><code>BodegaRequestDto</code> y <code>BodegaResponseDto</code>: añadir el campo, con <code>@Size</code> si quieres validarlo.</li>
+      <li><code>BodegaMapper</code>: copiar el campo en las dos direcciones.</li>
+      <li><code>BodegaServiceImpl.actualizar</code>: copiar el teléfono al actualizar.</li>
+      <li>Base de datos: <code>ddl-auto=update</code> añade la columna; aun así, agrégala también a <code>database/schema.sql</code>.</li>
+    </ol>
+  </div></details>
+</div>
+
+<div class="ejercicio">
+  <h3>Ejercicio 7: cambiar un permiso <span class="nivel">Medio</span></h3>
+  <p>Haz que <code>/inventario</code> sea solo para ADMIN y pruébalo con el empleado. ¿Qué código debe salir?</p>
+  <details><summary>Ver solución</summary><div class="resp">
+    En <code>SecurityConfig</code>, antes de <code>anyRequest().authenticated()</code>:
+<pre><code>.requestMatchers("/inventario/**").hasRole("ADMIN")</code></pre>
+    O pon <code>@PreAuthorize("hasRole('ADMIN')")</code> sobre la clase <code>InventarioController</code>. Con el empleado debe salir <b>403</b>, porque sí está autenticado pero su rol no tiene permiso.
+  </div></details>
+</div>
+
+<div class="ejercicio">
+  <h3>Ejercicio 8: comprobar el rollback <span class="nivel">Medio</span></h3>
+  <p>Haz una TRANSFERENCIA con dos productos donde el primero tenga stock suficiente y el segundo no. Después revisa el inventario. ¿Se movió el primer producto?</p>
+  <details><summary>Ver solución</summary><div class="resp">
+    No. El segundo producto lanza <code>BusinessException</code> («Stock insuficiente»), y como <code>guardar()</code> es <code>@Transactional</code>, se deshace también lo del primer producto. El inventario queda igual y responde 400. Esto demuestra que un movimiento se guarda completo o no se guarda.
+  </div></details>
+</div>
+
+<div class="ejercicio">
+  <h3>Ejercicio 9: ver la auditoría <span class="nivel">Fácil</span></h3>
+  <p>Edita el precio de un producto como admin y busca el registro en <code>GET /auditorias/usuario/admin</code>. Explica qué campos tiene.</p>
+  <details><summary>Ver solución</summary><div class="resp">
+    Aparece una operación <b>UPDATE</b> sobre la entidad <b>Producto</b>, con el usuario admin, la fecha y los valores antes y después en JSON (solo cambia el precio). Lo escribió <code>AuditoriaListener</code> en <code>@PostUpdate</code> sin que el service hiciera nada.
+  </div></details>
+</div>
+
+<div class="ejercicio">
+  <h3>Ejercicio 10: explicar en voz alta <span class="nivel">Exposición</span></h3>
+  <p>Con un cronómetro, explica en 2 minutos el recorrido de <code>POST /movimientos</code> mostrando el código: filtro, controller, service, repository, auditoría y respuesta. Repite hasta que no tengas que leer.</p>
+</div>
+
+<!-- ===================================================== -->
+<h2 id="preguntas">3. 100 preguntas</h2>
+<p>Responde en voz alta antes de abrir cada respuesta. Marca la casilla cuando ya la sepas.</p>
+<div class="barra">
+  <select id="filtro"><option value="">Todos los temas</option></select>
+  <button class="prim" id="abrir">Mostrar todas las respuestas</button>
+  <button id="cerrar">Ocultar todas</button>
+  <button id="azar">Pregunta al azar</button>
+  <button id="reiniciar">Borrar mi avance</button>
+  <span class="progreso" id="progreso"></span>
+</div>
+<div id="lista"></div>
+
+</main>
+<footer>Guía personal de estudio del proyecto LogiTrack S.A.</footer>
+
+<script>
+const P = [
+// ---------- General ----------
+["General","¿Qué problema resuelve LogiTrack?","La empresa tenía varias bodegas, llevaba el inventario a mano y no sabía quién cambiaba los datos. El sistema controla el stock de cada bodega, registra los movimientos y audita cada cambio."],
+["General","¿Qué tipo de aplicación es?","Una API REST hecha con Spring Boot, con base de datos MySQL y un frontend web en HTML, CSS y JavaScript que la consume."],
+["General","¿Qué partes del proyecto de clase reutilizaste?","La estructura por capas, la convención de nombres (guardar, listar, buscarId, actualizar, eliminar), los DTO como record, los mappers manuales, el GlobalExceptionHandler, Swagger y el login con JWT."],
+["General","¿Qué es nuevo respecto al proyecto de clase?","El dominio de bodegas e inventario por bodega, los movimientos con reglas de stock y capacidad, la auditoría automática, los usuarios guardados en la base de datos con roles, los reportes, el frontend y el despliegue."],
+["General","¿Qué roles hay y qué puede hacer cada uno?","ADMIN puede todo, incluidas auditorías, reportes y crear, editar o borrar bodegas y productos. EMPLEADO consulta información y registra movimientos."],
+["General","¿Cuántos endpoints tiene la API, más o menos?","27, repartidos en 7 controladores: Auth, Bodega, Producto, Inventario, Movimiento, Auditoria y Reporte."],
+["General","¿Qué tecnologías usaste?","Java 17, Spring Boot 4, Spring Data JPA con Hibernate, MySQL, Spring Security con JWT, Lombok, springdoc (Swagger), Maven, Railway y GitHub Pages."],
+["General","¿Dónde está desplegado?","El backend y MySQL en Railway. El frontend en GitHub Pages. El código está en GitHub."],
+// ---------- Spring Boot ----------
+["Spring Boot y beans","¿Qué es Spring Boot?","Un framework sobre Spring que configura casi todo solo (autoconfiguración), trae un servidor embebido y permite crear una API con muy poco código de configuración."],
+["Spring Boot y beans","¿Qué hace @SpringBootApplication?","Junta tres anotaciones: @Configuration, @ComponentScan (busca las clases del paquete) y @EnableAutoConfiguration (configura según las dependencias)."],
+["Spring Boot y beans","¿Qué hace SpringApplication.run en el main?","Arranca el contexto de Spring, crea los beans y levanta el Tomcat embebido en el puerto configurado."],
+["Spring Boot y beans","¿Qué es un bean?","Un objeto que crea y administra Spring. Por defecto hay una sola instancia de cada uno, y Spring la inyecta donde se necesite."],
+["Spring Boot y beans","¿Qué anotaciones convierten una clase en bean en tu proyecto?","@Service en los servicios, @RestController en los controladores, @Component (en los mappers, el filtro y el listener) y @Configuration con @Bean en SecurityConfig y OpenApiConfig. Los repositories los crea Spring Data."],
+["Spring Boot y beans","¿Cómo se inyectan las dependencias?","Por constructor. Los campos son final y Lombok genera el constructor con @RequiredArgsConstructor. Spring pasa los beans a ese constructor."],
+["Spring Boot y beans","¿Por qué inyección por constructor y no @Autowired en el campo?","Los campos pueden ser final, la dependencia es obligatoria y la clase se puede probar pasando objetos falsos al constructor."],
+["Spring Boot y beans","¿Qué es Maven y qué es el pom.xml?","Maven es la herramienta que descarga las dependencias y compila el proyecto. El pom.xml lista las dependencias y la configuración del build."],
+["Spring Boot y beans","¿Qué es un starter?","Una dependencia que trae un grupo de librerías listas para usar. Por ejemplo spring-boot-starter-data-jpa trae JPA, Hibernate y el manejo de transacciones."],
+["Spring Boot y beans","¿Para qué sirve Lombok?","Genera código repetido: getters, setters, constructores (@Getter, @Setter, @NoArgsConstructor, @RequiredArgsConstructor). Así las clases quedan más cortas."],
+// ---------- JPA ----------
+["JPA y modelo","¿Qué es JPA y qué es Hibernate?","JPA es la especificación de Java para guardar objetos en una base de datos relacional. Hibernate es la implementación que la ejecuta y genera el SQL."],
+["JPA y modelo","¿Qué hacen @Entity, @Table e @Id?","@Entity marca la clase como tabla, @Table indica el nombre de la tabla y @Id marca la llave primaria."],
+["JPA y modelo","¿Qué hace @GeneratedValue(strategy = IDENTITY)?","Deja que MySQL genere el id con AUTO_INCREMENT."],
+["JPA y modelo","¿Qué entidades tiene el proyecto?","Bodega, Producto, Inventario, Movimiento, DetalleMovimiento, Usuario y Auditoria, más la clase padre EntidadAuditable."],
+["JPA y modelo","¿Qué es la tabla inventario?","La que guarda cuánto hay de cada producto en cada bodega. Une bodega y producto, con una columna cantidad."],
+["JPA y modelo","¿Diferencia entre producto.stock e inventario?","inventario es la cantidad en una bodega concreta. producto.stock es el total de ese producto sumando todas las bodegas."],
+["JPA y modelo","¿Por qué un movimiento tiene detalles?","Porque un mismo movimiento puede llevar varios productos. Cada DetalleMovimiento guarda un producto y su cantidad."],
+["JPA y modelo","¿Qué relación hay entre Movimiento y DetalleMovimiento?","Uno a muchos: un movimiento tiene muchos detalles (@OneToMany) y cada detalle pertenece a un movimiento (@ManyToOne)."],
+["JPA y modelo","¿Qué hace @Enumerated(EnumType.STRING)?","Guarda el enum como texto (por ejemplo 'ENTRADA') y no como número, así la base de datos se lee mejor y no se rompe si cambia el orden del enum."],
+["JPA y modelo","¿Qué enums tiene el proyecto?","Rol (ADMIN, EMPLEADO), TipoMovimiento (ENTRADA, SALIDA, TRANSFERENCIA) y TipoOperacion (INSERT, UPDATE, DELETE) para la auditoría."],
+["JPA y modelo","¿Qué es FetchType.LAZY?","Que la relación no se carga de la base de datos hasta que se usa. Evita traer datos que no se necesitan."],
+// ---------- Repositorios ----------
+["Repositorios y transacciones","¿Qué es un repository?","Una interfaz que extiende JpaRepository. Spring Data crea la implementación y ya trae save, findById, findAll, delete y más."],
+["Repositorios y transacciones","¿Cómo funcionan los métodos como findByFechaBetweenOrderByFechaAsc?","Spring Data lee el nombre del método y genera la consulta: movimientos con fecha entre dos valores, ordenados por fecha."],
+["Repositorios y transacciones","¿Cuándo usaste @Query?","Para consultas que no salen por el nombre: sumar cantidades del inventario, los productos más movidos del reporte (SUM y GROUP BY) y las búsquedas con bloqueo."],
+["Repositorios y transacciones","¿Qué es JPQL?","El lenguaje de consultas de JPA. Se parece a SQL pero usa las clases y sus atributos, no las tablas y columnas."],
+["Repositorios y transacciones","¿Qué hace @Transactional?","Hace que todo lo del método sea una sola transacción: se guarda todo junto o, si hay una excepción, se deshace todo (rollback)."],
+["Repositorios y transacciones","¿Qué es @Lock(PESSIMISTIC_WRITE)?","Bloquea las filas leídas hasta que termina la transacción. Así dos movimientos al mismo tiempo sobre la misma bodega no se pisan."],
+["Repositorios y transacciones","¿Qué pasaría sin el bloqueo?","Dos salidas simultáneas podrían leer el mismo stock, las dos pasarían la validación y el stock quedaría negativo o mal calculado."],
+["Repositorios y transacciones","¿Qué hace spring.jpa.hibernate.ddl-auto=update?","Hibernate revisa las tablas al arrancar y agrega lo que falte, pero no borra datos. Las tablas se crean con database/schema.sql."],
+["Repositorios y transacciones","¿Qué son schema.sql y data.sql?","schema.sql crea las tablas. data.sql carga datos de prueba: usuarios, bodegas, productos e inventario inicial. En Railway se ejecutaron desde DBeaver."],
+// ---------- Movimientos ----------
+["Movimientos","¿Qué tipos de movimiento hay?","ENTRADA (llega mercancía a una bodega), SALIDA (sale de una bodega) y TRANSFERENCIA (pasa de una bodega a otra)."],
+["Movimientos","¿Qué bodegas pide cada tipo?","ENTRADA solo destino, SALIDA solo origen y TRANSFERENCIA las dos, que deben ser distintas."],
+["Movimientos","¿Dónde están las reglas de los movimientos?","En MovimientoServiceImpl.guardar()."],
+["Movimientos","¿Qué pasa si hago una SALIDA de más unidades de las que hay?","Se lanza BusinessException con 'Stock insuficiente', responde 400 y no se guarda nada por el @Transactional."],
+["Movimientos","¿Qué pasa si una ENTRADA supera la capacidad de la bodega?","Se lanza BusinessException, responde 400 y no se guarda el movimiento."],
+["Movimientos","¿Cómo se sabe quién hizo el movimiento?","Del token JWT, con SecurityUtils. No se recibe en el JSON, para que nadie se haga pasar por otro."],
+["Movimientos","¿Por qué los movimientos no se editan ni se borran?","Porque son el historial del inventario. Para corregir uno se registra el movimiento contrario, como en contabilidad."],
+["Movimientos","¿Qué se actualiza al guardar una ENTRADA?","Se suma la cantidad al inventario de la bodega destino (o se crea el registro si no existía) y se suma al stock total del producto."],
+["Movimientos","¿Y en una TRANSFERENCIA?","Se resta del inventario de la bodega origen y se suma en la destino. El stock total del producto no cambia."],
+["Movimientos","¿Cómo se consultan los movimientos?","GET /movimientos, GET /movimientos/{id}, GET /movimientos/tipo/{tipo} y GET /movimientos/rango con fecha de inicio y fin."],
+// ---------- Auditoría ----------
+["Auditoría","¿Qué guarda la auditoría?","El tipo de operación (INSERT, UPDATE o DELETE), la entidad y su id, el usuario, la fecha y los valores de antes y después en JSON."],
+["Auditoría","¿Cómo se activa la auditoría en una entidad?","La entidad hereda de EntidadAuditable, que tiene @EntityListeners(AuditoriaListener.class)."],
+["Auditoría","¿Qué es un EntityListener?","Una clase cuyos métodos JPA llama solo en momentos del ciclo de vida de una entidad, como después de guardar o actualizar."],
+["Auditoría","¿Qué eventos usa el listener?","@PostLoad para recordar cómo estaba, @PostPersist para INSERT, @PostUpdate para UPDATE y @PostRemove para DELETE."],
+["Auditoría","¿Por qué se usa @PostLoad?","Para guardar una copia de cómo estaba el registro al leerlo. Así en el UPDATE se tiene el valor 'antes'."],
+["Auditoría","¿Por qué se guarda con JdbcTemplate y no con un repository?","Porque el listener se ejecuta mientras Hibernate está guardando otra entidad, y en ese momento no se puede guardar otra con JPA sin problemas. JdbcTemplate hace un INSERT directo."],
+["Auditoría","¿Por qué es mejor un listener que escribir la auditoría en cada service?","No se olvida en ningún lado: cualquier cambio a una entidad auditable queda registrado solo, sin repetir código."],
+["Auditoría","¿Cómo se consulta la auditoría y quién puede?","Solo ADMIN: GET /auditorias, /auditorias/{id}, /auditorias/usuario/{username}, /auditorias/operacion/{tipo} y /auditorias/entidad/{entidad}."],
+// ---------- API REST ----------
+["API REST, DTO y mappers","¿Qué es una API REST?","Una forma de exponer recursos por HTTP con URLs (/bodegas, /productos) y verbos (GET, POST, PUT, DELETE), intercambiando JSON."],
+["API REST, DTO y mappers","¿Qué verbo usas para cada acción?","GET para consultar, POST para crear, PUT para actualizar y DELETE para borrar."],
+["API REST, DTO y mappers","¿Qué códigos devuelves cuando todo sale bien?","200 OK al consultar o actualizar, 201 Created al crear y 204 No Content al eliminar."],
+["API REST, DTO y mappers","¿Qué hace @RestController?","Marca la clase como controlador REST: sus métodos devuelven datos que se convierten a JSON."],
+["API REST, DTO y mappers","¿Diferencia entre @PathVariable y @RequestParam?","@PathVariable sale de la ruta (/bodegas/1). @RequestParam sale de la consulta (/productos/stock-bajo?umbral=10)."],
+["API REST, DTO y mappers","¿Qué es un DTO?","Un objeto solo para mover datos entre la API y el cliente. Hay de entrada (request) y de salida (response)."],
+["API REST, DTO y mappers","¿Por qué no devolver la entidad directamente?","Para no exponer datos internos (como la contraseña), controlar qué entra y qué sale, y evitar ciclos infinitos al convertir relaciones a JSON."],
+["API REST, DTO y mappers","¿Por qué los DTO son record?","Porque un record es inmutable y Java genera solo el constructor, los getters, equals y toString. Es ideal para datos que solo se transportan."],
+["API REST, DTO y mappers","¿Qué hace un mapper?","Convierte un DTO de entrada en entidad y una entidad en DTO de salida. En el proyecto se escriben a mano, como en clase."],
+["API REST, DTO y mappers","¿Qué hace @Valid?","Hace que Spring revise las anotaciones del DTO (@NotBlank, @Size, @Min...). Si algo no cumple, lanza un error que termina en 400."],
+// ---------- Swagger ----------
+["Swagger","¿Qué es Swagger u OpenAPI?","OpenAPI es el estándar para describir una API. Swagger UI es la página web que muestra esa descripción y permite probar los endpoints."],
+["Swagger","¿Qué librería genera la documentación?","springdoc-openapi. Lee los controladores y las anotaciones y genera la documentación sola."],
+["Swagger","¿Qué hace OpenApiConfig?","Define el título y la descripción de la API, y el esquema de seguridad bearerAuth que activa el botón Authorize para pegar el token."],
+["Swagger","¿Qué anotaciones usaste para documentar?","@Tag para agrupar, @Operation para describir el endpoint, @ApiResponse para los códigos de respuesta y @Parameter para los parámetros."],
+["Swagger","¿Qué problema tuvo Swagger en Railway y cómo se arregló?","Swagger generaba las URLs con http detrás del proxy https de Railway y el navegador las bloqueaba. Se arregló con server.forward-headers-strategy=framework."],
+// ---------- Excepciones ----------
+["Excepciones","¿Qué es @RestControllerAdvice?","Una clase que atrapa las excepciones de todos los controladores en un solo lugar y responde un JSON de error."],
+["Excepciones","¿Qué hace @ExceptionHandler?","Indica qué tipo de excepción maneja cada método del GlobalExceptionHandler."],
+["Excepciones","¿Qué campos tiene la respuesta de error?","timestamp, status, message y errorCode. En errores de validación también la lista de campos."],
+["Excepciones","¿Qué excepciones propias creaste?","BusinessException (reglas de negocio, 400), ResourceNotFoundException (no existe, 404) y UnauthorizedException (login incorrecto, 401)."],
+["Excepciones","¿Qué devuelve un dato repetido o un registro en uso en la base de datos?","DataIntegrityViolationException, que se responde con 409 Conflict."],
+["Excepciones","¿Qué pasa si llamas a una ruta que no existe?","Responde 404 con 'Ruta no encontrada'. Para eso están throw-exception-if-no-handler-found y add-mappings=false en application.properties."],
+["Excepciones","¿Qué pasa si usas un método que la ruta no acepta, como DELETE /movimientos/1?","Responde 405 Method Not Allowed."],
+["Excepciones","¿Por qué no se puede borrar una bodega con inventario o movimientos?","Porque se perdería el historial. BodegaServiceImpl lo revisa y lanza BusinessException con 400."],
+// ---------- Seguridad ----------
+["Seguridad y JWT","¿Qué es un JWT?","Un token firmado con tres partes: cabecera, datos (username, rol, fecha de vencimiento) y firma. El cliente lo envía en cada petición."],
+["Seguridad y JWT","¿Cómo funciona el login?","POST /auth/login con usuario y contraseña. AuthServiceImpl busca el usuario, valida la contraseña con el AuthenticationManager, que usa BCrypt; si coincide, JwtService devuelve un token."],
+["Seguridad y JWT","¿Cómo se guardan las contraseñas?","Cifradas con BCrypt en la tabla usuario. Nunca en texto plano, y no se pueden descifrar: al registrarse se cifra con passwordEncoder.encode y al hacer login Spring Security compara el cifrado."],
+["Seguridad y JWT","¿Qué es JWT_SECRET?","La clave con la que se firma el token. Si alguien modifica el token, la firma ya no coincide y se rechaza. Va en una variable de entorno."],
+["Seguridad y JWT","¿Cuánto dura el token?","30 minutos: jwt.expiration-ms=1800000 milisegundos."],
+["Seguridad y JWT","¿Qué hace JwtFilter?","En cada petición lee el header Authorization: Bearer, valida firma y vencimiento, y si es válido deja al usuario autenticado con su rol."],
+["Seguridad y JWT","¿Qué significa STATELESS?","Que el servidor no guarda sesión. Cada petición trae su token y con eso basta para saber quién es."],
+["Seguridad y JWT","¿Por qué está desactivado CSRF?","CSRF ataca a aplicaciones que usan cookies de sesión. Aquí no hay cookies: el token va en un header."],
+["Seguridad y JWT","¿Diferencia entre 401 y 403?","401: no te identificaste o el token no sirve. 403: te identificaste, pero tu rol no tiene permiso."],
+["Seguridad y JWT","¿Qué rol tiene alguien que se registra con /auth/register?","Siempre EMPLEADO. El rol no se recibe en el JSON, así nadie se registra como ADMIN."],
+// ---------- CORS ----------
+["CORS","¿Qué es CORS?","Una regla del navegador que bloquea las llamadas a un dominio distinto al de la página, salvo que el servidor diga que ese origen está permitido."],
+["CORS","¿Por qué lo necesita tu proyecto?","Porque el frontend está en github.io y la API en railway.app: son dominios distintos."],
+["CORS","¿Dónde está configurado?","En SecurityConfig, en corsConfigurationSource, con los orígenes permitidos (localhost, *.github.io, *.up.railway.app...) y los métodos GET, POST, PUT, PATCH, DELETE y OPTIONS."],
+["CORS","¿Qué es la petición OPTIONS o preflight?","Una pregunta que hace el navegador antes de la petición real para saber si el servidor la permite. Por eso OPTIONS está permitido sin token."],
+// ---------- Despliegue ----------
+["Despliegue","¿Por qué no desplegaste en un Tomcat aparte, como dice el temario?","Porque Spring Boot ya trae Tomcat embebido dentro del .jar. Railway compila el proyecto y ejecuta ese .jar, que levanta su propio Tomcat."],
+["Despliegue","¿Qué servicios tienes en Railway?","Uno de MySQL y otro con el backend, conectado al repositorio de GitHub con la carpeta raíz backend."],
+["Despliegue","¿Cómo se conecta el backend a la base de datos en Railway?","Con variables de entorno DB_HOST, DB_PORT, DB_NAME, DB_USER y DB_PASSWORD, que toman los valores del servicio MySQL. application.properties las lee con ${...}."],
+["Despliegue","¿Por qué server.port=${PORT:8080}?","Railway asigna el puerto en la variable PORT. Si no existe, como en local, se usa 8080."],
+["Despliegue","¿Por qué usar variables de entorno?","Para no dejar contraseñas ni la clave del JWT en el código ni en GitHub. El archivo .env está en .gitignore."],
+["Despliegue","¿Cómo se publica una nueva versión?","Con git push a GitHub. Railway detecta el cambio y vuelve a compilar y desplegar solo."],
+["Despliegue","¿Cómo se publicó el frontend?","En GitHub Pages, con un workflow de GitHub Actions que publica la carpeta frontend. config.js apunta a la URL de Railway."]
+];
+
+const KEY = "guia_logitrack_sabidas";
+const almacen = (() => { try { const s = window.localStorage; s.getItem(KEY); return s; } catch (e) { return { getItem: () => null, setItem: () => {}, removeItem: () => {} }; } })();
+let sabidas = new Set(JSON.parse(almacen.getItem(KEY) || "[]"));
+const lista = document.getElementById("lista");
+const filtro = document.getElementById("filtro");
+const cats = [...new Set(P.map(p => p[0]))];
+cats.forEach(c => { const o = document.createElement("option"); o.value = c; o.textContent = c; filtro.appendChild(o); });
+
+function pintar() {
+  lista.innerHTML = "";
+  let actual = null;
+  P.forEach((p, i) => {
+    if (filtro.value && p[0] !== filtro.value) return;
+    if (p[0] !== actual) {
+      actual = p[0];
+      const h = document.createElement("h3"); h.className = "cat"; h.textContent = actual; lista.appendChild(h);
+    }
+    const fila = document.createElement("div"); fila.className = "pregunta"; fila.id = "p" + (i + 1);
+    const chk = document.createElement("input"); chk.type = "checkbox"; chk.title = "Ya me la sé"; chk.checked = sabidas.has(i);
+    const d = document.createElement("details"); if (sabidas.has(i)) d.classList.add("sabida");
+    const s = document.createElement("summary");
+    const n = document.createElement("span"); n.className = "num"; n.textContent = (i + 1) + ".";
+    s.appendChild(n); s.appendChild(document.createTextNode(p[1]));
+    const r = document.createElement("div"); r.className = "resp"; r.textContent = p[2];
+    d.appendChild(s); d.appendChild(r);
+    chk.addEventListener("change", () => {
+      chk.checked ? sabidas.add(i) : sabidas.delete(i);
+      d.classList.toggle("sabida", chk.checked);
+      almacen.setItem(KEY, JSON.stringify([...sabidas])); contar();
+    });
+    fila.appendChild(chk); fila.appendChild(d); lista.appendChild(fila);
+  });
+  contar();
+}
+function contar() { document.getElementById("progreso").textContent = "Me sé " + sabidas.size + " de " + P.length; }
+filtro.addEventListener("change", pintar);
+document.getElementById("abrir").onclick = () => lista.querySelectorAll("details").forEach(d => d.open = true);
+document.getElementById("cerrar").onclick = () => lista.querySelectorAll("details").forEach(d => d.open = false);
+document.getElementById("reiniciar").onclick = () => { if (confirm("¿Borrar las preguntas marcadas?")) { sabidas.clear(); almacen.removeItem(KEY); pintar(); } };
+document.getElementById("azar").onclick = () => {
+  const visibles = [...lista.querySelectorAll(".pregunta")].filter(f => !sabidas.has(+f.id.slice(1) - 1));
+  const pool = visibles.length ? visibles : [...lista.querySelectorAll(".pregunta")];
+  const f = pool[Math.floor(Math.random() * pool.length)];
+  lista.querySelectorAll("details").forEach(d => d.open = false);
+  f.scrollIntoView({ behavior: "smooth", block: "center" });
+  f.querySelector("summary").style.background = "#FBE3CF";
+  setTimeout(() => f.querySelector("summary").style.background = "", 2500);
+};
+pintar();
+</script>
+</body>
+</html>
